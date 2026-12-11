@@ -1,0 +1,19 @@
+# What alert-triage's agent reads for this project (alert-triage docs/specs/runbook-fixes.md).
+# Which alerts belong here, and the runbook section each one points to. Synced to lampoon by
+# alert-triage's deploy/sync-runbooks.py; check it with `alert-triage check-runbooks .`.
+# Steps the agent may run come in stage 2; until then the runbook is guidance only.
+project: llm-head
+runbooks: [docs/guide/troubleshooting.md, docs/guide/operations.md]
+notes: >-
+  llm-head runs on lampoon (systemd unit llm-head, :40114, config /opt/llm-head/config.yaml). The
+  runbook's gpu1 and gpu2 are xmas and european (Ollama on :11434). The agent's host_command
+  llm_head_queue on lampoon is the runbook's /internal/queue; ollama_ps and gpu on xmas or european
+  are /api/ps and nvidia-smi there.
+alerts:
+  - {host: lampoon*, service: llm-errors-head, section: Clients get 502}
+  - {host: xmas*, service: ollama-models, section: A model is quarantined on a host}
+  - {host: european*, service: ollama-models, section: A model is quarantined on a host}
+  - {host: xmas*, service: "", section: A host is offline}
+  - {host: european*, service: "", section: A host is offline}
+  - {host: xmas*, service: nvidia-gpu, section: Rebooting a GPU host}
+  - {host: european*, service: nvidia-gpu, section: Rebooting a GPU host}
